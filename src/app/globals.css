@@ -1,0 +1,487 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================
+   KHS.ROUTER AI landing theme
+   ============================================================ */
+
+/* ---- Self-hosted fonts ---- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-var-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("/fonts/material-symbols.woff2") format("woff2");
+}
+
+@layer base {
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    user-select: none;
+  }
+}
+
+/* ---- Theme variables (RGB triplets) ---- */
+:root {
+  --lr-bg: 252 251 249;
+  --lr-bg-alt: 248 250 252;
+  --lr-surface: 255 255 255;
+  --lr-surface-2: 244 244 245;
+  --lr-bord: 229 231 235;
+  --lr-bord-subtle: 241 241 243;
+  --lr-text-main: 10 10 10;
+  --lr-muted: 107 114 128;
+  --lr-subtle: 156 163 175;
+  --lr-accent: 230 138 110;
+  --lr-accent-rgb: 230, 138, 110;
+}
+
+.dark {
+  --lr-bg: 26 26 26;
+  --lr-bg-alt: 31 31 30;
+  --lr-surface: 38 38 38;
+  --lr-surface-2: 48 48 48;
+  --lr-bord: 51 51 51;
+  --lr-bord-subtle: 42 42 42;
+  --lr-text-main: 237 237 237;
+  --lr-muted: 156 163 175;
+  --lr-subtle: 107 114 128;
+  --lr-accent: 229 106 74;
+  --lr-accent-rgb: 229, 106, 74;
+}
+
+@theme inline {
+  --color-bg: rgb(var(--lr-bg));
+  --color-bgAlt: rgb(var(--lr-bg-alt));
+  --color-surface: rgb(var(--lr-surface));
+  --color-surface2: rgb(var(--lr-surface-2));
+  --color-bord: rgb(var(--lr-bord));
+  --color-bordSubtle: rgb(var(--lr-bord-subtle));
+  --color-textMain: rgb(var(--lr-text-main));
+  --color-mutedLr: rgb(var(--lr-muted));
+  --color-subtle: rgb(var(--lr-subtle));
+  --color-brand-500: #e56a4a;
+  --color-brand-600: #cc5236;
+  --color-brand-700: #a64027;
+  --color-success: #22c55e;
+  --color-info: #3b82f6;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: rgb(var(--lr-bg));
+    color: rgb(var(--lr-text-main));
+  }
+}
+
+/* ---- Brand / shadow utilities ---- */
+@layer components {
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, #e56a4a, #cc5236 50%, #a64027);
+  }
+  .text-brand-gradient {
+    background: linear-gradient(135deg, #e56a4a, #ee8d6a 50%, #cc5236);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradientShift 4s ease infinite;
+  }
+  .shadow-glow {
+    box-shadow: 0 8px 24px -8px rgba(229, 106, 74, 0.45);
+  }
+  .shadow-elev {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 16px 48px -8px rgba(0, 0, 0, 0.55);
+  }
+  .shadow-warm {
+    box-shadow: 0 2px 12px -2px rgba(229, 106, 74, 0.25);
+  }
+  .card {
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(var(--lr-bord));
+    background-color: rgb(var(--lr-surface));
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.3s;
+  }
+  .card-hover:hover {
+    transform: translateY(-0.25rem);
+    border-color: rgb(229 106 74 / 0.5);
+    box-shadow: 0 2px 12px -2px rgba(229, 106, 74, 0.25);
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+  .animate-ctaGlow {
+    animation: ctaGlow 2.4s ease-in-out infinite;
+  }
+  .animate-marqueeLeft {
+    animation: marqueeLeft 40s linear infinite;
+  }
+  .animate-marqueeRight {
+    animation: marqueeRight 50s linear infinite;
+  }
+}
+
+/* ---- Landing background grid + vignette ---- */
+.landing-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(var(--lr-accent-rgb), 1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--lr-accent-rgb), 1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.08;
+}
+.dark .landing-grid {
+  opacity: 0.04;
+}
+.landing-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(252, 251, 249, 0.85) 100%);
+}
+.dark .landing-vignette {
+  background: transparent;
+}
+
+/* ---- Keyframes ---- */
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes ctaGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px -8px rgba(229, 106, 74, 0.45), 0 0 0 0 rgba(229, 106, 74, 0.5);
+  }
+  50% {
+    box-shadow: 0 8px 24px -8px rgba(229, 106, 74, 0.45), 0 0 0 10px rgba(229, 106, 74, 0);
+  }
+}
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marqueeLeft,
+  .animate-marqueeRight,
+  .animate-ctaGlow,
+  .text-brand-gradient {
+    animation: none;
+  }
+  /* Static fallback for testimonial marquees: wrap instead of overflowing */
+  .animate-marqueeLeft,
+  .animate-marqueeRight {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mask-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Keyboard focus ring — brand-colored, consistent across interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500, #e56a4a);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal — driven by [data-reveal] attributes + ScrollReveal observer.
+   Hidden state only applies once html.reveal-armed is set (JS present). */
+html.reveal-armed [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+html.reveal-armed [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-armed [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Staggered children — parent carries data-reveal-stagger (never hidden itself);
+   its direct children cascade in once the parent gets .is-visible. ScrollReveal
+   adds .reveal-done to each child after its transition finishes so hover
+   transitions stay instant (no inherited transition-delay on hover). */
+html.reveal-armed [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+html.reveal-armed [data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(6) {
+  transition-delay: 350ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(7) {
+  transition-delay: 420ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(8) {
+  transition-delay: 490ms;
+}
+html.reveal-armed [data-reveal-stagger] > *:nth-child(n + 9) {
+  transition-delay: 560ms;
+}
+/* Cleanup rule — must stay after the nth-child rules (equal specificity) */
+html.reveal-armed [data-reveal-stagger] > .reveal-done {
+  transition-delay: 0ms;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-armed [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero entrance — pure CSS, plays once on load (no JS involved). */
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-anim > * {
+  animation: heroUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-anim > *:nth-child(1) {
+  animation-delay: 30ms;
+}
+.hero-anim > *:nth-child(2) {
+  animation-delay: 100ms;
+}
+.hero-anim > *:nth-child(3) {
+  animation-delay: 170ms;
+}
+.hero-anim > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+.hero-anim > *:nth-child(5) {
+  animation-delay: 310ms;
+}
+.hero-anim > *:nth-child(6) {
+  animation-delay: 380ms;
+}
+.hero-anim > *:nth-child(7) {
+  animation-delay: 450ms;
+}
+.hero-anim > *:nth-child(n + 8) {
+  animation-delay: 520ms;
+}
+.hero-media-anim {
+  animation: heroUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim > *,
+  .hero-media-anim {
+    animation: none;
+  }
+}

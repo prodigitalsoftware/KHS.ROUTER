@@ -1,0 +1,858 @@
+     1→     1→"use client";
+     2→     2→
+     3→     3→import { GITHUB_URL } from "./links";
+     4→     4→import {
+     5→     5→  apiKeyProviders,
+     6→     6→  cliTools,
+     7→     7→  features,
+     8→     8→  freeProviders,
+     9→     9→  mitmTools,
+    10→    10→  pricingPlans,
+    11→    11→  serviceKinds,
+    12→    12→  subscriptionProviders,
+    13→    13→  testimonialsRow1,
+    14→    14→  testimonialsRow2,
+    15→    15→  type PricingPlan,
+    16→    16→  type ProviderItem,
+    17→    17→  type Testimonial,
+    18→    18→} from "./data";
+    19→    19→import { ProviderCard, TestimonialCard, ToolCard } from "./top";
+    20→    20→
+    21→    21→function SectionHeading({
+    22→    22→  icon,
+    23→    23→  plain,
+    24→    24→  gradient,
+    25→    25→  sub,
+    26→    26→}: {
+    27→    27→  icon?: string;
+    28→    28→  plain: string;
+    29→    29→  gradient: string;
+    30→    30→  sub: string;
+    31→    31→}) {
+    32→    32→  return (
+    33→    33→    <div className="mb-16 text-center" data-reveal>
+    34→    34→      <h2 className="mb-4 text-3xl font-bold leading-tight sm:text-4xl">
+    35→    35→        {icon && (
+    36→    36→          <span className="material-symbols-outlined mr-2 align-middle text-4xl text-brand-500">
+    37→    37→            {icon}
+    38→    38→          </span>
+    39→    39→        )}
+    40→    40→        <span className="text-textMain">{plain} </span>
+    41→    41→        <span className="text-brand-gradient">{gradient}</span>
+    42→    42→      </h2>
+    43→    43→      <p className="mx-auto max-w-2xl text-lg text-mutedLr">{sub}</p>
+    44→    44→    </div>
+    45→    45→  );
+    46→    46→}
+    47→    47→
+    48→    48→/* ------------------------------- 9 service kinds ------------------------------ */
+    49→    49→
+    50→    50→function Services() {
+    51→    51→  return (
+    52→    52→    <section id="services" className="relative scroll-mt-20 px-6 py-24">
+    53→    53→      <div className="mx-auto max-w-[1280px]">
+    54→    54→        <SectionHeading
+    55→    55→          icon="api"
+    56→    56→          plain="9 Service Kinds"
+    57→    57→          gradient="OpenAI-Compatible"
+    58→    58→          sub="Every endpoint is OpenAI-compatible. Point your tool to one URL — run LLM, Embedding, TTS, STT, Image, Video, Web Search and more."
+    59→    59→        />
+    60→    60→        <div className="flex flex-wrap gap-5" data-reveal>
+    61→    61→          {serviceKinds.map((s) => (
+    62→    62→            <div key={s.title} className="min-w-[280px] flex-1 basis-72">
+    63→    63→              <div className="card card-hover h-full p-5">
+    64→    64→                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-500">
+    65→    65→                  <span className="material-symbols-outlined">{s.icon}</span>
+    66→    66→                </div>
+    67→    67→                <h3 className="mb-2 text-base font-bold text-textMain">{s.title}</h3>
+    68→    68→                <p className="m-0 text-sm leading-relaxed text-mutedLr">{s.desc}</p>
+    69→    69→              </div>
+    70→    70→            </div>
+    71→    71→          ))}
+    72→    72→        </div>
+    73→    73→      </div>
+    74→    74→    </section>
+    75→    75→  );
+    76→    76→}
+    77→    77→
+    78→    78→/* -------------------------------- how it works -------------------------------- */
+    79→    79→
+    80→    80→function HowItWorks() {
+    81→    81→  return (
+    82→    82→    <section id="how-it-works" className="relative scroll-mt-20 px-6 py-24">
+    83→    83→      <div className="mx-auto max-w-[1280px]">
+    84→    84→        <SectionHeading
+    85→    85→          plain="How KDM.ROUTER"
+    86→    86→          gradient="Works"
+    87→    87→          sub="Install once, connect providers, code non-stop with smart 3-tier fallback."
+    88→    88→        />
+    89→    89→        <div className="grid gap-6 md:grid-cols-3" data-reveal>
+    90→    90→          <div className="card card-hover relative flex h-full flex-col p-6">
+    91→    91→            <div className="mb-4 flex items-center gap-3">
+    92→    92→              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bord bg-bgAlt text-sm font-bold text-textMain">
+    93→    93→                1
+    94→    94→              </div>
+    95→    95→              <span className="material-symbols-outlined text-xl text-mutedLr">download</span>
+    96→    96→            </div>
+    97→    97→            <h3 className="mb-3 text-lg font-bold text-textMain">Install &amp; Connect</h3>
+    98→    98→            <ul className="m-0 list-none p-0 text-sm leading-relaxed text-mutedLr">
+    99→    99→              {[
+   100→   100→                <>
+   101→   101→                  <code className="rounded bg-bgAlt px-1.5 py-0.5 font-mono text-xs text-textMain">
+   102→   102→                    npm install -g kdm.router
+   103→   103→                  </code>
+   104→   104→                </>,
+   105→   105→                <>Dashboard opens automatically</>,
+   106→   106→                <>OAuth or API key per provider</>,
+   107→   107→              ].map((item, i) => (
+   108→   108→                <li key={i} className={`flex items-start gap-2 ${i > 0 ? "mt-2" : ""}`}>
+   109→   109→                  <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-mutedLr" />
+   110→   110→                  <span>{item}</span>
+   111→   111→                </li>
+   112→   112→              ))}
+   113→   113→            </ul>
+   114→   114→          </div>
+   115→   115→
+   116→   116→          <div className="card card-hover relative flex h-full flex-col p-6">
+   117→   117→            <div className="mb-4 flex items-center gap-3">
+   118→   118→              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bord bg-bgAlt text-sm font-bold text-textMain">
+   119→   119→                2
+   120→   120→              </div>
+   121→   121→              <span className="material-symbols-outlined text-xl text-mutedLr">hub</span>
+   122→   122→            </div>
+   123→   123→            <h3 className="mb-3 text-lg font-bold text-textMain">Smart 3-Tier Routing</h3>
+   124→   124→            <div className="text-left text-sm leading-relaxed">
+   125→   125→              {[
+   126→   126→                { tier: "Tier 1 — Subscription", sub: "Claude Code · Codex · Gemini · Copilot" },
+   127→   127→                { tier: "Tier 2 — Cheap", sub: "GLM $0.60 · MiniMax $0.20 · Kimi $9/mo" },
+   128→   128→                { tier: "Tier 3 — FREE", sub: "iFlow · Qwen · Kiro · OpenCode unlimited" },
+   129→   129→              ].map((t) => (
+   130→   130→                <div key={t.tier} className="mb-2 flex items-start gap-2">
+   131→   131→                  <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-brand-500" />
+   132→   132→                  <div>
+   133→   133→                    <div className="font-semibold text-textMain">{t.tier}</div>
+   134→   134→                    <div className="text-xs text-mutedLr">{t.sub}</div>
+   135→   135→                  </div>
+   136→   136→                </div>
+   137→   137→              ))}
+   138→   138→            </div>
+   139→   139→            <p className="mt-3 text-xs text-mutedLr">⚡ Auto fallback when quota runs out</p>
+   140→   140→          </div>
+   141→   141→
+   142→   142→          <div className="card card-hover relative flex h-full flex-col p-6">
+   143→   143→            <div className="mb-4 flex items-center gap-3">
+   144→   144→              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bord bg-bgAlt text-sm font-bold text-textMain">
+   145→   145→                3
+   146→   146→              </div>
+   147→   147→              <span className="material-symbols-outlined text-xl text-mutedLr">code</span>
+   148→   148→            </div>
+   149→   149→            <h3 className="mb-3 text-lg font-bold text-textMain">Code Non-Stop</h3>
+   150→   150→            <ul className="m-0 list-none p-0 text-sm leading-relaxed text-mutedLr">
+   151→   151→              {[
+   152→   152→                <>
+   153→   153→                  Point your CLI to{" "}
+   154→   154→                  <code className="rounded bg-bgAlt px-1.5 py-0.5 font-mono text-xs text-textMain">
+   155→   155→                    localhost:20128
+   156→   156→                  </code>
+   157→   157→                </>,
+   158→   158→                <>Zero downtime, automatic switching</>,
+   159→   159→                <>Track quota &amp; usage in real time</>,
+   160→   160→              ].map((item, i) => (
+   161→   161→                <li key={i} className={`flex items-start gap-2 ${i > 0 ? "mt-2" : ""}`}>
+   162→   162→                  <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-mutedLr" />
+   163→   163→                  <span>{item}</span>
+   164→   164→                </li>
+   165→   165→              ))}
+   166→   166→            </ul>
+   167→   167→          </div>
+   168→   168→        </div>
+   169→   169→      </div>
+   170→   170→    </section>
+   171→   171→  );
+   172→   172→}
+   173→   173→
+   174→   174→/* --------------------------------- providers --------------------------------- */
+   175→   175→
+   176→   176→function ProviderGroup({
+   177→   177→  title,
+   178→   178→  count,
+   179→   179→  borderClass,
+   180→   180→  titleClass,
+   181→   181→  providers,
+   182→   182→}: {
+   183→   183→  title: string;
+   184→   184→  count: number;
+   185→   185→  borderClass?: string;
+   186→   186→  titleClass: string;
+   187→   187→  providers: ProviderItem[];
+   188→   188→}) {
+   189→   189→  return (
+   190→   190→    <div className={`card p-6 ${borderClass ?? ""}`}>
+   191→   191→      <div className="mb-4 flex items-center gap-3">
+   192→   192→        <span className={`text-sm font-bold uppercase tracking-wider ${titleClass}`}>{title}</span>
+   193→   193→        <span className="text-xs text-mutedLr">{count} providers</span>
+   194→   194→      </div>
+   195→   195→      <div className="flex flex-wrap gap-3">
+   196→   196→        {providers.map((p) => (
+   197→   197→          <ProviderCard key={p.name} p={p} />
+   198→   198→        ))}
+   199→   199→      </div>
+   200→   200→    </div>
+   201→   201→  );
+   202→   202→}
+   203→   203→
+   204→   204→function Providers() {
+   205→   205→  return (
+   206→   206→    <section id="providers" className="relative scroll-mt-20 px-6 py-24">
+   207→   207→      <div className="mx-auto max-w-[1280px]">
+   208→   208→        <SectionHeading
+   209→   209→          icon="hub"
+   210→   210→          plain="60+ AI"
+   211→   211→          gradient="Providers"
+   212→   212→          sub="OAuth, API key or browser cookie. Featured 24 below — full list inside the app."
+   213→   213→        />
+   214→   214→        <div className="flex flex-col gap-8" data-reveal>
+   215→   215→          <ProviderGroup
+   216→   216→            title="FREE Forever"
+   217→   217→            count={8}
+   218→   218→            borderClass="border border-success/30"
+   219→   219→            titleClass="text-success"
+   220→   220→            providers={freeProviders}
+   221→   221→          />
+   222→   222→          <ProviderGroup
+   223→   223→            title="OAuth Subscription"
+   224→   224→            count={6}
+   225→   225→            titleClass="text-textMain"
+   226→   226→            providers={subscriptionProviders}
+   227→   227→          />
+   228→   228→          <ProviderGroup
+   229→   229→            title="API Key"
+   230→   230→            count={10}
+   231→   231→            titleClass="text-textMain"
+   232→   232→            providers={apiKeyProviders}
+   233→   233→          />
+   234→   234→        </div>
+   235→   235→      </div>
+   236→   236→    </section>
+   237→   237→  );
+   238→   238→}
+   239→   239→
+   240→   240→/* ----------------------------------- tools ----------------------------------- */
+   241→   241→
+   242→   242→function Tools() {
+   243→   243→  return (
+   244→   244→    <section id="tools" className="relative scroll-mt-20 px-6 py-24">
+   245→   245→      <div className="mx-auto max-w-[1280px]">
+   246→   246→        <SectionHeading
+   247→   247→          icon="terminal"
+   248→   248→          plain="CLI / IDE"
+   249→   249→          gradient="Integrations"
+   250→   250→          sub="Point any tool to localhost:20128. Per-tool setup guides included."
+   251→   251→        />
+   252→   252→        <div className="mb-12" data-reveal>
+   253→   253→          <h3 className="mb-5 flex items-center gap-2 text-lg font-bold text-textMain">
+   254→   254→            <span className="material-symbols-outlined text-brand-500">terminal</span>
+   255→   255→            CLI Tools (10)
+   256→   256→          </h3>
+   257→   257→          <div className="flex flex-wrap gap-4">
+   258→   258→            {cliTools.map((t) => (
+   259→   259→              <ToolCard key={t.name} p={t} />
+   260→   260→            ))}
+   261→   261→          </div>
+   262→   262→        </div>
+   263→   263→        <div data-reveal>
+   264→   264→          <h3 className="mb-2 flex items-center gap-2 text-lg font-bold text-textMain">
+   265→   265→            <span className="material-symbols-outlined text-brand-500">shield</span>
+   266→   266→            MITM Bridge — IDE Subscription Intercept
+   267→   267→          </h3>
+   268→   268→          <p className="mb-5 max-w-3xl text-sm text-mutedLr">
+   269→   269→            Intercept Antigravity / GitHub Copilot / Kiro IDE traffic — use IDE subscriptions to
+   270→   270→            call any backend through KDM.ROUTER (mind each tool&apos;s policy).
+   271→   271→          </p>
+   272→   272→          <div className="flex flex-wrap gap-4">
+   273→   273→            {mitmTools.map((t) => (
+   274→   274→              <ToolCard key={t.name} p={t} />
+   275→   275→            ))}
+   276→   276→          </div>
+   277→   277→        </div>
+   278→   278→      </div>
+   279→   279→    </section>
+   280→   280→  );
+   281→   281→}
+   282→   282→
+   283→   283→/* ---------------------------------- features ---------------------------------- */
+   284→   284→
+   285→   285→function Features() {
+   286→   286→  return (
+   287→   287→    <section id="features" className="relative scroll-mt-20 px-6 py-24">
+   288→   288→      <div className="mx-auto max-w-[1280px]">
+   289→   289→        <SectionHeading
+   290→   290→          icon="auto_awesome"
+   291→   291→          plain="Advanced"
+   292→   292→          gradient="Features"
+   293→   293→          sub="Combos, Translator, RTK, Caveman, Multi-account, Cloud sync, Tunnel, Proxy pools, MITM bridge."
+   294→   294→        />
+   295→   295→        <div className="flex flex-wrap gap-6" data-reveal>
+   296→   296→          {features.map((f) => (
+   297→   297→            <div key={f.title} className="min-w-[280px] flex-1 basis-72">
+   298→   298→              <div className="card card-hover h-full p-6">
+   299→   299→                <div
+   300→   300→                  className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg"
+   301→   301→                  style={{ background: `${f.color}1a`, color: f.color }}
+   302→   302→                >
+   303→   303→                  <span className="material-symbols-outlined">{f.icon}</span>
+   304→   304→                </div>
+   305→   305→                <h3 className="mb-2 text-lg font-bold text-textMain">{f.title}</h3>
+   306→   306→                <p className="m-0 text-sm leading-relaxed text-mutedLr">{f.desc}</p>
+   307→   307→              </div>
+   308→   308→            </div>
+   309→   309→          ))}
+   310→   310→        </div>
+   311→   311→      </div>
+   312→   312→    </section>
+   313→   313→  );
+   314→   314→}
+   315→   315→
+   316→   316→/* ---------------------------- savings (RTK/Caveman) --------------------------- */
+   317→   317→
+   318→   318→function Savings() {
+   319→   319→  return (
+   320→   320→    <section id="savings" className="relative scroll-mt-20 px-6 py-24">
+   321→   321→      <div className="mx-auto max-w-[1280px]">
+   322→   322→        <div className="mb-14 text-center" data-reveal>
+   323→   323→          <span className="mb-4 inline-block rounded-full bg-success/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-success">
+   324→   324→            Built-in Bonus
+   325→   325→          </span>
+   326→   326→          <h2 className="mb-3 text-3xl font-bold leading-tight sm:text-4xl">
+   327→   327→            <span className="text-textMain">And while we&apos;re at it, </span>
+   328→   328→            <span className="text-brand-gradient">save 20–65% tokens for free</span>
+   329→   329→          </h2>
+   330→   330→          <p className="mx-auto max-w-2xl text-lg text-mutedLr">
+   331→   331→            RTK and Caveman Mode ship with KDM.ROUTER. They quietly compress what goes in and trim
+   332→   332→            what comes out — same answers, fewer tokens.
+   333→   333→          </p>
+   334→   334→        </div>
+   335→   335→        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2" data-reveal>
+   336→   336→          {/* RTK */}
+   337→   337→          <div className="card card-hover flex h-full flex-col p-6">
+   338→   338→            <div className="mb-4 flex items-center justify-between">
+   339→   339→              <div
+   340→   340→                className="flex h-11 w-11 items-center justify-center rounded-lg"
+   341→   341→                style={{ background: "#22c55e1a", color: "#22c55e" }}
+   342→   342→              >
+   343→   343→                <span className="material-symbols-outlined">compress</span>
+   344→   344→              </div>
+   345→   345→              <span
+   346→   346→                className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+   347→   347→                style={{ background: "#22c55e1a", color: "#22c55e" }}
+   348→   348→              >
+   349→   349→                INPUT
+   350→   350→              </span>
+   351→   351→            </div>
+   352→   352→            <div className="mb-3 flex items-baseline gap-3">
+   353→   353→              <h3 className="m-0 text-xl font-bold text-textMain">RTK Token Saver</h3>
+   354→   354→              <span className="text-2xl font-extrabold" style={{ color: "#22c55e" }}>
+   355→   355→                −20–40%
+   356→   356→              </span>
+   357→   357→            </div>
+   358→   358→            <p className="mb-5 text-sm leading-relaxed text-mutedLr">
+   359→   359→              Auto-compress tool_result content (git diff, grep, ls, find, tree…) before it reaches
+   360→   360→              the LLM. Lossless, safe, default ON.
+   361→   361→            </p>
+   362→   362→            <div className="mt-auto rounded-lg border border-bord bg-bgAlt p-4 font-mono text-xs">
+   363→   363→              <div className="flex items-center gap-2 text-mutedLr">
+   364→   364→                <span className="text-danger">−</span>
+   365→   365→                <span className="line-through">47K tokens</span>
+   366→   366→              </div>
+   367→   367→              <div className="mt-1 flex items-center gap-2 text-textMain">
+   368→   368→                <span className="text-success">+</span>
+   369→   369→                <span className="font-semibold" style={{ color: "#22c55e" }}>
+   370→   370→                  28K tokens
+   371→   371→                </span>
+   372→   372→              </div>
+   373→   373→              <div className="mt-2 text-[11px] italic text-subtle">same context · same answer</div>
+   374→   374→            </div>
+   375→   375→          </div>
+   376→   376→
+   377→   377→          {/* Caveman */}
+   378→   378→          <div className="card card-hover flex h-full flex-col p-6">
+   379→   379→            <div className="mb-4 flex items-center justify-between">
+   380→   380→              <div
+   381→   381→                className="flex h-11 w-11 items-center justify-center rounded-lg"
+   382→   382→                style={{ background: "#E56A4A1a", color: "#E56A4A" }}
+   383→   383→              >
+   384→   384→                <span className="material-symbols-outlined">format_size</span>
+   385→   385→              </div>
+   386→   386→              <span
+   387→   387→                className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+   388→   388→                style={{ background: "#E56A4A1a", color: "#E56A4A" }}
+   389→   389→              >
+   390→   390→                OUTPUT
+   391→   391→              </span>
+   392→   392→            </div>
+   393→   393→            <div className="mb-3 flex items-baseline gap-3">
+   394→   394→              <h3 className="m-0 text-xl font-bold text-textMain">Caveman Mode</h3>
+   395→   395→              <span className="text-2xl font-extrabold" style={{ color: "#E56A4A" }}>
+   396→   396→                −65%
+   397→   397→              </span>
+   398→   398→            </div>
+   399→   399→            <p className="mb-5 text-sm leading-relaxed text-mutedLr">
+   400→   400→              Inject a terse-style system prompt — LLM replies stay technical but compact. Five
+   401→   401→              intensity levels.
+   402→   402→            </p>
+   403→   403→            <div className="mt-auto rounded-lg border border-bord bg-bgAlt p-4 font-mono text-xs">
+   404→   404→              <div className="flex items-center gap-2 text-mutedLr">
+   405→   405→                <span className="text-danger">−</span>
+   406→   406→                <span className="line-through">verbose paragraph</span>
+   407→   407→              </div>
+   408→   408→              <div className="mt-1 flex items-center gap-2 text-textMain">
+   409→   409→                <span className="text-success">+</span>
+   410→   410→                <span className="font-semibold" style={{ color: "#E56A4A" }}>
+   411→   411→                  telegraphic
+   412→   412→                </span>
+   413→   413→              </div>
+   414→   414→              <div className="mt-2 text-[11px] italic text-subtle">
+   415→   415→                why use many token when few do trick
+   416→   416→              </div>
+   417→   417→            </div>
+   418→   418→          </div>
+   419→   419→        </div>
+   420→   420→        <div className="mt-8 text-center text-sm text-mutedLr" data-reveal>
+   421→   421→          💡 Combine with FREE-tier providers and you&apos;re routing for $0/month with built-in
+   422→   422→          token savings.
+   423→   423→        </div>
+   424→   424→      </div>
+   425→   425→    </section>
+   426→   426→  );
+   427→   427→}
+   428→   428→
+   429→   429→/* ---------------------------------- pricing ----------------------------------- */
+   430→   430→
+   431→   431→const pricingFaq = [
+   432→   432→  {
+   433→   433→    q: "How do I pay for Pro or Team?",
+   434→   434→    a: "Click your plan's button and you'll open a secure ABA PayWay checkout with a KHQR code. Scan it with any mobile banking app that supports KHQR — ABA Mobile or your own bank's app — then confirm the payment. The plan amount (USD 9 for Pro, USD 29 for Team) is passed to the checkout; verify the amount shown in your banking app before you confirm.",
+   435→   435→  },
+   436→   436→  {
+   437→   437→    q: "Which currency am I charged in?",
+   438→   438→    a: "Plans are priced in USD. Your banking app always shows the exact amount before you confirm — if your account is in riel, the app displays the converted total for approval first.",
+   439→   439→  },
+   440→   440→  {
+   441→   441→    q: "Is the Free plan really free?",
+   442→   442→    a: "Yes — forever. The self-hosted plan includes all 60+ providers, all 9 service kinds, smart 3-tier fallback and the RTK & Caveman token savers. Paid plans only add hosted conveniences: cloud sync, tunnel access and the quota dashboard on Pro, plus shared seats and team quotas on Team.",
+   443→   443→  },
+   444→   444→  {
+   445→   445→    q: "Can I cancel my subscription?",
+   446→   446→    a: "Anytime. Paid plans are month-to-month through ABA PayWay with no lock-in — cancel whenever you like, and the self-hosted Free plan keeps working forever.",
+   447→   447→  },
+   448→   448→];
+   449→   449→
+   450→   450→function FaqItem({ q, a }: { q: string; a: string }) {
+   451→   451→  return (
+   452→   452→    <details className="group border-b border-bord last:border-b-0">
+   453→   453→      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+   454→   454→        <span className="text-[15px] font-semibold text-textMain transition-colors group-hover:text-brand-500">
+   455→   455→          {q}
+   456→   456→        </span>
+   457→   457→        <span className="material-symbols-outlined flex-none text-xl text-brand-500 transition-transform duration-200 group-open:rotate-180">
+   458→   458→          expand_more
+   459→   459→        </span>
+   460→   460→      </summary>
+   461→   461→      <p className="pb-5 pr-8 text-sm leading-relaxed text-mutedLr">{a}</p>
+   462→   462→    </details>
+   463→   463→  );
+   464→   464→}
+   465→   465→
+   466→   466→function PlanCard({ plan }: { plan: PricingPlan }) {
+   467→   467→  const ctaClass = plan.highlighted
+   468→   468→    ? "bg-brand-500 text-white shadow-glow hover:bg-brand-600"
+   469→   469→    : "border-2 border-bord bg-surface text-textMain hover:border-brand-500";
+   470→   470→  return (
+   471→   471→    <div
+   472→   472→      className={`card card-hover relative mt-4 flex h-full flex-col p-6 ${
+   473→   473→        plan.highlighted ? "border-2 border-brand-500 shadow-warm" : ""
+   474→   474→      }`}
+   475→   475→    >
+   476→   476→      {plan.badge && (
+   477→   477→        <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-gradient px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-warm">
+   478→   478→          {plan.badge}
+   479→   479→        </div>
+   480→   480→      )}
+   481→   481→      <div className="mb-3 flex items-center gap-2">
+   482→   482→        <span className="material-symbols-outlined text-brand-500">
+   483→   483→          {plan.name === "Free" ? "volunteer_activism" : plan.name === "Pro" ? "workspace_premium" : "groups"}
+   484→   484→        </span>
+   485→   485→        <h3 className="m-0 text-lg font-bold text-textMain">{plan.name}</h3>
+   486→   486→      </div>
+   487→   487→      <div className="mb-1 flex items-baseline gap-1.5">
+   488→   488→        <span className="text-4xl font-extrabold tracking-tight text-textMain">{plan.price}</span>
+   489→   489→        <span className="text-sm text-mutedLr">{plan.period}</span>
+   490→   490→      </div>
+   491→   491→      <p className="mb-6 text-sm text-mutedLr">{plan.tagline}</p>
+   492→   492→      <ul className="m-0 mb-8 list-none p-0">
+   493→   493→        {plan.features.map((f) => (
+   494→   494→          <li
+   495→   495→            key={f}
+   496→   496→            className="mb-2.5 flex items-start gap-2 text-sm leading-relaxed text-mutedLr"
+   497→   497→          >
+   498→   498→            <span className="material-symbols-outlined mt-0.5 flex-none text-base text-success">
+   499→   499→              check_circle
+   500→   500→            </span>
+   501→   501→            <span>{f}</span>
+   502→   502→          </li>
+   503→   503→        ))}
+   504→   504→      </ul>
+   505→   505→      <a
+   506→   506→        href={plan.cta.href}
+   507→   507→        {...(plan.cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+   508→   508→        className={`mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold no-underline transition-all duration-200 ${ctaClass}`}
+   509→   509→      >
+   510→   510→        {plan.cta.external && (
+   511→   511→          <span className="material-symbols-outlined text-base">lock</span>
+   512→   512→        )}
+   513→   513→        {plan.cta.label}
+   514→   514→      </a>
+   515→   515→    </div>
+   516→   516→  );
+   517→   517→}
+   518→   518→
+   519→   519→function Pricing() {
+   520→   520→  return (
+   521→   521→    <section id="pricing" className="relative scroll-mt-20 px-6 py-24">
+   522→   522→      <div className="mx-auto max-w-[1280px]">
+   523→   523→        <SectionHeading
+   524→   524→          icon="payments"
+   525→   525→          plain="Simple"
+   526→   526→          gradient="Pricing"
+   527→   527→          sub="Start free forever — upgrade only when you need cloud sync, tunnel and team seats. Secure checkout via ABA PayWay."
+   528→   528→        />
+   529→   529→        <div className="grid gap-6 pb-4 md:grid-cols-3" data-reveal>
+   530→   530→          {pricingPlans.map((p) => (
+   531→   531→            <PlanCard key={p.name} plan={p} />
+   532→   532→          ))}
+   533→   533→        </div>
+   534→   534→        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm text-mutedLr" data-reveal>
+   535→   535→          <span className="material-symbols-outlined text-base text-success">verified_user</span>
+   536→   536→          <span>
+   537→   537→            Payments processed securely by ABA PayWay · Scan the KHQR with any mobile banking app ·
+   538→   538→            Confirm the plan amount before paying · Cancel anytime
+   539→   539→          </span>
+   540→   540→        </div>
+   541→   541→        <div className="mx-auto mt-16 max-w-3xl" data-reveal>
+   542→   542→          <h3 className="mb-6 text-center text-2xl font-bold text-textMain">
+   543→   543→            <span className="material-symbols-outlined mr-2 align-middle text-2xl text-brand-500">
+   544→   544→              help
+   545→   545→            </span>
+   546→   546→            <span>Pricing </span>
+   547→   547→            <span className="text-brand-gradient">FAQ</span>
+   548→   548→          </h3>
+   549→   549→          <div className="rounded-2xl border border-bord bg-surface px-6 py-2 sm:px-8">
+   550→   550→            {pricingFaq.map((f) => (
+   551→   551→              <FaqItem key={f.q} q={f.q} a={f.a} />
+   552→   552→            ))}
+   553→   553→          </div>
+   554→   554→        </div>
+   555→   555→      </div>
+   556→   556→    </section>
+   557→   557→  );
+   558→   558→}
+   559→   559→
+   560→   560→/* --------------------------------- get started -------------------------------- */
+   561→   561→
+   562→   562→function GetStarted() {
+   563→   563→  return (
+   564→   564→    <section id="get-started" className="relative scroll-mt-20 px-6 py-24">
+   565→   565→      <div className="mx-auto max-w-[1280px]">
+   566→   566→        <SectionHeading
+   567→   567→          icon="rocket_launch"
+   568→   568→          plain="Get Started in"
+   569→   569→          gradient="Two Commands"
+   570→   570→          sub="Install globally, connect providers, code with smart auto-fallback."
+   571→   571→        />
+   572→   572→        <div className="mb-10 grid gap-8 md:grid-cols-3" data-reveal>
+   573→   573→          <div className="card card-hover relative mt-4 flex h-full flex-col p-6">
+   574→   574→            <div className="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-gradient text-sm font-bold text-white shadow-warm">
+   575→   575→              1
+   576→   576→            </div>
+   577→   577→            <h3 className="mb-2 mt-2 text-lg font-bold text-textMain">Install Globally</h3>
+   578→   578→            <p className="mb-4 text-sm leading-relaxed text-mutedLr">
+   579→   579→              One command installs KDM.ROUTER system-wide.
+   580→   580→            </p>
+   581→   581→            <code className="mt-auto inline-block rounded-md border border-bord bg-bgAlt px-3 py-2 font-mono text-xs text-brand-500">
+   582→   582→              npm install -g kdm.router
+   583→   583→            </code>
+   584→   584→          </div>
+   585→   585→          <div className="card card-hover relative mt-4 flex h-full flex-col p-6">
+   586→   586→            <div className="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-gradient text-sm font-bold text-white shadow-warm">
+   587→   587→              2
+   588→   588→            </div>
+   589→   589→            <h3 className="mb-2 mt-2 text-lg font-bold text-textMain">Connect Providers</h3>
+   590→   590→            <p className="mb-4 text-sm leading-relaxed text-mutedLr">
+   591→   591→              Open the dashboard and add OAuth or API keys per tier.
+   592→   592→            </p>
+   593→   593→            <div className="mt-auto flex flex-wrap gap-2">
+   594→   594→              <span className="rounded bg-success px-2.5 py-1 text-xs font-semibold text-white">
+   595→   595→                FREE
+   596→   596→              </span>
+   597→   597→              <span className="rounded bg-info px-2.5 py-1 text-xs font-semibold text-white">
+   598→   598→                CHEAP
+   599→   599→              </span>
+   600→   600→              <span className="rounded bg-brand-500 px-2.5 py-1 text-xs font-semibold text-white">
+   601→   601→                SUBSCRIPTION
+   602→   602→              </span>
+   603→   603→            </div>
+   604→   604→          </div>
+   605→   605→          <div className="card card-hover relative mt-4 flex h-full flex-col p-6">
+   606→   606→            <div className="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-gradient text-sm font-bold text-white shadow-warm">
+   607→   607→              3
+   608→   608→            </div>
+   609→   609→            <h3 className="mb-2 mt-2 text-lg font-bold text-textMain">Point Your Tool</h3>
+   610→   610→            <p className="mb-4 text-sm leading-relaxed text-mutedLr">
+   611→   611→              Set Cursor / Cline / Claude Code / Codex to the OpenAI-compatible endpoint.
+   612→   612→            </p>
+   613→   613→            <code className="mt-auto inline-block rounded-md border border-bord bg-bgAlt px-3 py-2 font-mono text-xs text-brand-500">
+   614→   614→              http://localhost:20128/v1
+   615→   615→            </code>
+   616→   616→          </div>
+   617→   617→        </div>
+   618→   618→
+   619→   619→        {/* Terminal window */}
+   620→   620→        <div className="overflow-hidden rounded-xl border border-bord bg-bgAlt shadow-elev" data-reveal>
+   621→   621→          <div className="flex items-center gap-2 border-b border-bord bg-bg px-5 py-3">
+   622→   622→            <div className="h-3 w-3 rounded-full bg-danger" />
+   623→   623→            <div className="h-3 w-3 rounded-full bg-warning" />
+   624→   624→            <div className="h-3 w-3 rounded-full bg-success" />
+   625→   625→            <div className="ml-3 font-mono text-xs font-semibold text-mutedLr">
+   626→   626→              terminal — kdm.router setup
+   627→   627→            </div>
+   628→   628→          </div>
+   629→   629→          <div className="overflow-x-auto p-6 font-mono text-sm leading-relaxed">
+   630→   630→            <div className="mb-2 flex items-center gap-2">
+   631→   631→              <span className="font-bold text-success">$</span>
+   632→   632→              <span className="text-textMain">npm install -g kdm.router</span>
+   633→   633→            </div>
+   634→   634→            <div className="mb-4 pl-4 text-mutedLr">
+   635→   635→              <span className="font-bold text-success">✓</span> KDM.ROUTER installed globally
+   636→   636→            </div>
+   637→   637→            <div className="mb-2 flex items-center gap-2">
+   638→   638→              <span className="font-bold text-success">$</span>
+   639→   639→              <span className="text-textMain">kdm.router</span>
+   640→   640→            </div>
+   641→   641→            <div className="pl-4 text-mutedLr">
+   642→   642→              <div>
+   643→   643→                <span className="text-brand-500">&gt;</span> Server:{" "}
+   644→   644→                <span className="text-info">localhost:20128</span>
+   645→   645→              </div>
+   646→   646→              <div>
+   647→   647→                <span className="text-brand-500">&gt;</span> Dashboard:{" "}
+   648→   648→                <span className="text-info">localhost:20128/dashboard</span>
+   649→   649→              </div>
+   650→   650→              <div>
+   651→   651→                <span className="text-success">&gt;</span>{" "}
+   652→   652→                <span className="font-semibold text-success">Ready to route ✓</span>
+   653→   653→              </div>
+   654→   654→            </div>
+   655→   655→          </div>
+   656→   656→        </div>
+   657→   657→        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-mutedLr" data-reveal>
+   658→   658→          <span className="material-symbols-outlined text-base text-brand-500">info</span>
+   659→   659→          <span>
+   660→   660→            Then point your tool to{" "}
+   661→   661→            <code className="rounded bg-bgAlt px-1.5 py-0.5 font-mono text-brand-500">
+   662→   662→              http://localhost:20128/v1
+   663→   663→            </code>
+   664→   664→          </span>
+   665→   665→        </div>
+   666→   666→      </div>
+   667→   667→    </section>
+   668→   668→  );
+   669→   669→}
+   670→   670→
+   671→   671→/* -------------------------------- testimonials -------------------------------- */
+   672→   672→
+   673→   673→function MarqueeRow({ items, direction }: { items: Testimonial[]; direction: "left" | "right" }) {
+   674→   674→  return (
+   675→   675→    <div className="overflow-hidden mask-fade-x">
+   676→   676→      <div
+   677→   677→        className={`flex w-max gap-5 ${direction === "left" ? "animate-marqueeLeft" : "animate-marqueeRight"}`}
+   678→   678→      >
+   679→   679→        {[...items, ...items].map((t, i) => (
+   680→   680→          <TestimonialCard key={`${t.handle}-${i}`} t={t} />
+   681→   681→        ))}
+   682→   682→      </div>
+   683→   683→    </div>
+   684→   684→  );
+   685→   685→}
+   686→   686→
+   687→   687→function Testimonials() {
+   688→   688→  return (
+   689→   689→    <section id="social-proof" className="relative overflow-hidden py-24">
+   690→   690→      <div className="mx-auto mb-14 max-w-[1280px] px-6">
+   691→   691→        <SectionHeading
+   692→   692→          plain="What Developers"
+   693→   693→          gradient="Say"
+   694→   694→          sub="Real developers. Real workflows. Zero rate limits."
+   695→   695→        />
+   696→   696→      </div>
+   697→   697→      <div className="flex flex-col gap-5" data-reveal>
+   698→   698→        <MarqueeRow items={testimonialsRow1} direction="left" />
+   699→   699→        <MarqueeRow items={testimonialsRow2} direction="right" />
+   700→   700→      </div>
+   701→   701→    </section>
+   702→   702→  );
+   703→   703→}
+   704→   704→
+   705→   705→/* --------------------------------- final CTA ---------------------------------- */
+   706→   706→
+   707→   707→function FinalCta() {
+   708→   708→  return (
+   709→   709→    <section className="relative overflow-hidden px-6 py-32">
+   710→   710→      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-500/5 to-transparent" />
+   711→   711→      <div className="relative z-10 mx-auto max-w-3xl text-center" data-reveal>
+   712→   712→        <h2 className="mb-6 text-4xl font-black text-textMain sm:text-5xl">
+   713→   713→          Stop Wasting Your AI Subscriptions
+   714→   714→        </h2>
+   715→   715→        <div className="mx-auto mb-8 max-w-2xl text-left">
+   716→   716→          {[
+   717→   717→            "Subscription quota expires unused every month",
+   718→   718→            "Rate limits cut your coding session mid-flow",
+   719→   719→            "Manually switching between providers wastes time",
+   720→   720→          ].map((t) => (
+   721→   721→            <div key={t} className="mb-4 flex items-start gap-3">
+   722→   722→              <span className="text-2xl leading-none text-brand-500">✓</span>
+   723→   723→              <p className="m-0 text-lg leading-relaxed text-textMain/85">
+   724→   724→                <strong className="text-textMain">{t}</strong>
+   725→   725→              </p>
+   726→   726→            </div>
+   727→   727→          ))}
+   728→   728→        </div>
+   729→   729→        <div className="mb-8 inline-block rounded-2xl border-2 border-brand-500 bg-surface px-10 py-6 shadow-warm">
+   730→   730→          <div className="mb-3 text-xl font-bold text-textMain">KDM.ROUTER solves this</div>
+   731→   731→          <div className="flex flex-col gap-2 text-left">
+   732→   732→            <div className="text-base text-textMain/85">
+   733→   733→              ✅ <strong>Track quota</strong> in real time, use it before reset
+   734→   734→            </div>
+   735→   735→            <div className="text-base text-textMain/85">
+   736→   736→              ✅ <strong>Auto fallback</strong> to cheap or free when quota runs out
+   737→   737→            </div>
+   738→   738→            <div className="text-base text-textMain/85">
+   739→   739→              ✅ <strong>Zero downtime</strong> with smart 3-tier routing
+   740→   740→            </div>
+   741→   741→          </div>
+   742→   742→        </div>
+   743→   743→        <div className="mb-10 flex flex-wrap items-center justify-center gap-6 text-sm text-mutedLr">
+   744→   744→          {["FREE tier available", "No credit card", "Open source · MIT"].map((t) => (
+   745→   745→            <div key={t} className="flex items-center gap-2">
+   746→   746→              <span className="text-success">✓</span>
+   747→   747→              <span>{t}</span>
+   748→   748→            </div>
+   749→   749→          ))}
+   750→   750→        </div>
+   751→   751→        <a
+   752→   752→          href="#get-started"
+   753→   753→          className="inline-flex h-14 animate-ctaGlow items-center justify-center gap-2 rounded-xl bg-brand-500 px-10 text-lg font-semibold text-white no-underline shadow-glow transition-all duration-200 hover:bg-brand-600"
+   754→   754→        >
+   755→   755→          Get Started Free
+   756→   756→        </a>
+   757→   757→      </div>
+   758→   758→    </section>
+   759→   759→  );
+   760→   760→}
+   761→   761→
+   762→   762→/* ----------------------------------- footer ----------------------------------- */
+   763→   763→
+   764→   764→function Footer() {
+   765→   765→  return (
+   766→   766→    <footer className="border-t border-bord bg-bg/60 px-6 pb-8 pt-16">
+   767→   767→      <div className="mx-auto max-w-[1280px]">
+   768→   768→        <div className="mb-12 grid gap-10 md:grid-cols-4">
+   769→   769→          <div>
+   770→   770→            <div className="mb-4 flex items-center gap-3">
+   771→   771→              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500">
+   772→   772→                <span className="material-symbols-outlined text-base text-white">hub</span>
+   773→   773→              </div>
+   774→   774→              <h3 className="m-0 text-lg font-bold text-textMain">KDM.ROUTER</h3>
+   775→   775→            </div>
+   776→   776→            <p className="m-0 max-w-xs text-sm leading-relaxed text-mutedLr">
+   777→   777→              60+ AI providers · 9 service kinds · 3-tier smart fallback.
+   778→   778→            </p>
+   779→   779→          </div>
+   780→   780→          <div className="flex flex-col gap-3">
+   781→   781→            <h4 className="m-0 text-sm font-bold text-textMain">Providers</h4>
+   782→   782→            <div className="flex flex-col">
+   783→   783→              <span className="text-xs font-semibold uppercase tracking-wider text-mutedLr">
+   784→   784→                Subscription
+   785→   785→              </span>
+   786→   786→              <span className="text-sm text-mutedLr">Claude · Codex · Gemini</span>
+   787→   787→            </div>
+   788→   788→            <div className="flex flex-col">
+   789→   789→              <span className="text-xs font-semibold uppercase tracking-wider text-mutedLr">
+   790→   790→                Cheap
+   791→   791→              </span>
+   792→   792→              <span className="text-sm text-mutedLr">GLM · MiniMax · Kimi</span>
+   793→   793→            </div>
+   794→   794→            <div className="flex flex-col">
+   795→   795→              <span className="text-xs font-semibold uppercase tracking-wider text-brand-500">
+   796→   796→                FREE
+   797→   797→              </span>
+   798→   798→              <span className="text-sm text-mutedLr">iFlow · Qwen · Kiro</span>
+   799→   799→            </div>
+   800→   800→          </div>
+   801→   801→          <div className="flex flex-col gap-3">
+   802→   802→            <h4 className="m-0 text-sm font-bold text-textMain">Resources</h4>
+   803→   803→            {[
+   804→   804→              { label: "Quick Start", href: `${GITHUB_URL}#quick-start` },
+   805→   805→              { label: "Setup Guide", href: `${GITHUB_URL}#setup-guide` },
+   806→   806→              { label: "All Models", href: `${GITHUB_URL}#all-models` },
+   807→   807→            ].map((l) => (
+   808→   808→              <a
+   809→   809→                key={l.label}
+   810→   810→                href={l.href}
+   811→   811→                target="_blank"
+   812→   812→                rel="noopener noreferrer"
+   813→   813→                className="text-sm text-mutedLr no-underline transition-colors hover:text-brand-500"
+   814→   814→              >
+   815→   815→                {l.label}
+   816→   816→              </a>
+   817→   817→            ))}
+   818→   818→          </div>
+   819→   819→          <div className="flex flex-col gap-3">
+   820→   820→            <h4 className="m-0 text-sm font-bold text-textMain">Legal</h4>
+   821→   821→            {[
+   822→   822→              { label: "MIT License", href: `${GITHUB_URL}/blob/main/LICENSE` },
+   823→   823→              { label: "GitHub", href: GITHUB_URL },
+   824→   824→            ].map((l) => (
+   825→   825→              <a
+   826→   826→                key={l.label}
+   827→   827→                href={l.href}
+   828→   828→                target="_blank"
+   829→   829→                rel="noopener noreferrer"
+   830→   830→                className="text-sm text-mutedLr no-underline transition-colors hover:text-brand-500"
+   831→   831→              >
+   832→   832→                {l.label}
+   833→   833→              </a>
+   834→   834→            ))}
+   835→   835→          </div>
+   836→   836→        </div>
+   837→   837→        <div className="flex flex-col items-center gap-4 border-t border-bord pt-8 md:flex-row md:justify-between">
+   838→   838→          <div className="flex flex-wrap justify-center gap-6">
+   839→   839→            {[
+   840→   840→              { icon: "speed", label: "Smart Routing" },
+   841→   841→              { icon: "savings", label: "Cost Optimized" },
+   842→   842→              { icon: "shield", label: "Always Available" },
+   843→   843→            ].map((i) => (
+   844→   844→              <div key={i.label} className="flex items-center gap-2">
+   845→   845→                <span className="material-symbols-outlined text-sm text-mutedLr">{i.icon}</span>
+   846→   846→                <span className="text-[13px] text-mutedLr">{i.label}</span>
+   847→   847→              </div>
+   848→   848→            ))}
+   849→   849→          </div>
+   850→   850→          <p className="m-0 text-sm text-subtle">© 2026 KDM.ROUTER. All rights reserved.</p>
+   851→   851→        </div>
+   852→   852→      </div>
+   853→   853→    </footer>
+   854→   854→  );
+   855→   855→}
+   856→   856→
+   857→   857→export { Services, HowItWorks, Providers, Tools, Features, Savings, Pricing, GetStarted, Testimonials, FinalCta, Footer };
+   858→   858→
